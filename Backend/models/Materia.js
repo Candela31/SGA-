@@ -1,66 +1,48 @@
-const mongoose = require("mongoose");
-      
+const mongoose = require('mongoose')
+
 const materiaSchema = new mongoose.Schema(
-  {   
+    {
     codigo: {
-      type: String,
-      required: [true, "El código es obligatorio."],
-      validate: {
-        validator: (valor) =>
-          typeof valor === "string" &&
-          valor.length > 0 &&
-          valor === valor.trim(),
-        message: "El código no puede estar vacío ni tener espacios al comienzo o al final.",
-      },
+        type: String,
+        unique: true,
+        trim: true, 
+        maxlength: 4,
+        minlength: 3,
+        required: true,
+        uppercase: true,
     },
     nombre: {
-      type: String,
-      required: [true, "El nombre es obligatorio."],
-      trim: true,
-      maxlength: [100, "El nombre no puede superar los 100 caracteres."],
+        type: String,
+        trim: true,
+        required: true,
+        minlength: 4,
+        maxlength: 50
     },
     descripcion: {
-      type: String,
-      default: "",
-      validate: {
-        validator: (valor) =>
-          typeof valor !== "string" ||
-          valor.length === 0 ||
-          valor.trim().length > 0,
-        message: "La descripción no puede contener únicamente espacios.",
-      },
+        type: String,
+        trim: true,
+        maxlength: 200
     },
     cargaHoraria: {
-      type: Number,
-      required: [true, "La carga horaria es obligatoria."],
-      min: [1, "La carga horaria debe ser mayor que cero."],
-      validate: {
-        validator: Number.isInteger,
-        message: "La carga horaria debe ser un número entero.",
-      },
+        type: Number,
+        min:1, 
+        max: 160,
+        required: true 
     },
     estado: {
-      type: String,
-      required: [true, "El estado es obligatorio."],
-      enum: {
-        values: ["activa", "inactiva"],
-        message: "El estado debe ser activa o inactiva.",
-      },
-    },
-  },
-  {
-    versionKey: false,
-    toJSON: {
-      transform(_documento, resultado) {
-        delete resultado._id;
-        return resultado;
-      },
-    },
-  }
-);
+        type: String,
+        trim: true,
+        enum: ['ACTIVA', 'INACTIVA'],
+        uppercase: true,
+        required: true
+    }
+},
 
-materiaSchema.index({ codigo: 1 }, { unique: true });
+    {
+        versionKey: false
+}
+)
 
-const Materia = mongoose.model("Materia", materiaSchema);
+const Materia = mongoose.model('Materia', materiaSchema)
 
-module.exports = Materia;
+module.exports = { Materia }

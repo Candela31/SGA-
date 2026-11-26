@@ -58,3 +58,27 @@ Content-Type: application/json
     "email": "admin@sga.com",
     "password":"ClaveDePrueba123!"
 }
+###
+POST http://localhost:3000/curso
+Content-Type: application/json 
+{ 
+    "codigo": "CUR001", 
+    "nombre": "Programación Web", 
+    "descripcion": "Desarrollo de aplicaciones web", 
+    "duracion": 64 
+}
+
+###
+GET http://localhost:3000/curso/CUR001 
+###
+PUT http://localhost:3000/curso/CUR001 
+Content-Type: application/json 
+{ 
+    "codigo": "CUR001", 
+    "nombre": "Programación Web II", 
+    "descripcion": "Desarrollo de aplicaciones web", 
+    "duracion": 80 
+}
+
+###
+DELETE http://localhost:3000/curso/CUR001 
