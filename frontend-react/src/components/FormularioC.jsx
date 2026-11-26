@@ -5,8 +5,8 @@ import Button from "@mui/material/Button"
 import Paper from "@mui/material/Paper"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
-import API_URL from "../config/api";
-const API_CURSO = `${API_URL}/cursos`
+import API_URL from "./config/api";
+const API_CURSO = `${API_URL}/curso`
 import { useAuth } from "../context/useAuth";
 
 

@@ -3,7 +3,7 @@ import {Alert, Box, Button, TextField, Typography } from "@mui/material"
 import { useTheme } from "@mui/material/styles" 
 import { useAuth } from "../context/useAuth"
 import { useNavigate } from "react-router-dom"
-import API_URL from "../config/api"
+import API_URL from "../components/config/api"
 
 export default function Login() {
     const navigate = useNavigate()

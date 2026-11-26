@@ -5,7 +5,7 @@ import SelectorTema from "./SelectorTema";
 import "../index.css"
 import "../styles/formulario.css"
 import { useNavigate } from "react-router-dom"
-import { useAuth } from "./context/UseAuth"
+import { useAuth } from "../context/useAuth"
 
 import Button from "@mui/material/Button"
 
