@@ -11,11 +11,11 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter >
     <ThemeProvider theme={tema} defaultMode='system'>
-    <CssBaseline />
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-    </ThemeProvider>
+      <CssBaseline />
+      <AuthProvider>
+        <App />
+       </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </StrictMode>,
 )

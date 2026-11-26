@@ -5,7 +5,8 @@ import SelectorTema from "./SelectorTema";
 import "../index.css"
 import "../styles/formulario.css"
 import { useNavigate } from "react-router-dom"
-import { useAuth } from "../context/UseAuth"
+import { useAuth } from "./context/UseAuth"
+
 import Button from "@mui/material/Button"
 
 export default function Header() {
@@ -169,9 +170,47 @@ export default function Header() {
                             aria-label="Ayuda"
                             color="primary"
                             sx={{ mx: 0.25 }}
+                        
+                        ><Link
+                            component={NavLink}
+                            to="/curso"
+                            color="text.primary"
+                            underline="none"
+                            sx={{
+                                px: { xs: 1, sm: 1.5 },
+                                py: 1,
+                                borderRadius: 2,
+                                fontWeight: 600,
+                                textAlign: "center",
+                                whiteSpace: "nowrap",
+                                transition: "background-color 160ms ease, color 160ms ease",
+                                "&:hover": { bgcolor: "action.hover" },
+                                "&.active": { bgcolor: "action.selected", color: "primary.main" }
+                            }}
                         >
+                           Curso
+                        </Link>
+                        <Link
+                            component={NavLink}
+                            to="/curso"
+                            color="text.primary"
+                            underline="none"
+                            sx={{
+                                px: { xs: 1, sm: 1.5 },
+                                py: 1,
+                                borderRadius: 2,
+                                fontWeight: 600,
+                                textAlign: "center",
+                                whiteSpace: "nowrap",
+                                transition: "background-color 160ms ease, color 160ms ease",
+                                "&:hover": { bgcolor: "action.hover" },
+                                "&.active": { bgcolor: "action.selected", color: "primary.main" }
+                            }}
+                        ></Link>
+                            
                             <HelpOutlineRoundedIcon />
                         </IconButton>
+                        
                         < Button
                             type="button"
                             color="inherit"

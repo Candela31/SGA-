@@ -1,17 +1,15 @@
+import { useState } from "react"
 import {Alert, Box, Button, TextField, Typography } from "@mui/material"
 import { useTheme } from "@mui/material/styles" 
-import { useState } from "react"
-import {useAuth} from "../context/UseAuth"
+import { useAuth } from "../context/useAuth"
 import { useNavigate } from "react-router-dom"
+import API_URL from "../config/api"
 
 export default function Login() {
     const navigate = useNavigate()
-    const {setToken} = useAuth()
-
-
+    const { setToken, usuario, setUsuario } = useAuth()
 
     const theme = useTheme()
-    const [usuario, setUsuario] = useState(null)
 
     const [ error, setError] = useState("")
     const [ cargando, setCargando ] = useState(false)
@@ -24,11 +22,10 @@ export default function Login() {
         e.preventDefault()
         setError("")
         setCargando(true)
-        setUsuario(null)
         setMensaje("")
 
         try {
-            const respuesta = await fetch("http://localhost:3000/auth/login",
+            const respuesta = await fetch(`${API_URL}/auth/login`,
                 {
                     method: "POST",
                     headers: {"Content-Type":"application/json"},
@@ -40,17 +37,17 @@ export default function Login() {
                 throw new Error(datos.mensaje || "No se pudo iniciar sesión")
             }
             localStorage.setItem("token", datos.token)
+            localStorage.setItem("usuario", datos.usuario)
             setToken(datos.token)
 
-
-            setUsuario(datos.usuario)
+            setUsuario(datos)
             setMensaje(datos.mensaje)
-
 
             setEmail("")
             setPassword("")
 
             navigate("/")
+
         } catch (error) {
             console.error("Error en login: ", error)
             setError(error.message || "No se pudo conectar con el servidor.")
@@ -58,16 +55,19 @@ export default function Login() {
             setCargando(false)
         }
     }
-    return (
-        <Box component="main" sx={{
+     return (
+        <Box component="main" 
+        sx={{
             minHeight: "100vh",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             px: 2,
             backgroundColor: theme.palette.background.default, 
-        }}>
-            <Box component="form" onSubmit={login}
+        }}
+        >
+            <Box component="form" 
+            onSubmit={login}
             sx={{
                 width: "100%",
                 maxWidth: 420,
@@ -78,7 +78,8 @@ export default function Login() {
                 boxShadow: `0 12px 32px ${theme.palette.divider}`
             }}
             >
-            <Typography variant="h4" component="h1" sx={{
+            <Typography variant="h4" component="h1" 
+            sx={{
                 mb: 3,
                 textAlign: "center",
                 color: theme.palette.text.primary,
@@ -95,7 +96,9 @@ export default function Login() {
             required
             fullWidth
             margin="normal"
-            sx={{ "& .MuiOutlinedInput-root": {borderRadius: 2,}}}
+            sx={{ 
+                "& .MuiOutlinedInput-root": {borderRadius: 2,},
+            }}
             />
             <TextField 
             type="password"
@@ -106,7 +109,8 @@ export default function Login() {
             required
             fullWidth
             margin="normal"
-            sx={{ "& .MuiOutlinedInput-root": {borderRadius: 2,}}}
+            sx={{ "& .MuiOutlinedInput-root": {borderRadius: 2,},
+        }} // aplica un borde redondeado al campo de contraseña
             />
             {error && (
                 <Alert severity="error" sx={{mt: 2, borderRadius: 2}}>
@@ -149,4 +153,4 @@ export default function Login() {
             </Box>
         </Box>
     )
-}
+    }

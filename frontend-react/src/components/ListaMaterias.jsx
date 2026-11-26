@@ -1,113 +1,91 @@
 import { useEffect, useState } from "react"
-import { obtenerMensajeError, obtenerMensajeRespuesta } from "../utils/errorMensajes"
-
 const API_MATERIAS = "http://localhost:3000/materias"
 
-export function ListaMaterias({ actualizar, onMateriasCreada, onEditarMaterias }) {
-    const [materias, setMaterias] = useState([])
-    const [cargando, setCargando] = useState(true)
+export function ListaMaterias({ actualizar,  onMateriaCreada, onEditarMateria }) {
+    const [materia, setMaterias] = useState([])
+    const [cargando, setCargando] = useState("")
     const [error, setError] = useState("")
 
-    async function eliminarMaterias(codigo){
-        const confirmar = window.confirm("¿Seguro que querés eliminar esta materia?")
+    async function eliminarMateria(codigo) {
+        const confirmar = window.confirm("¿Está seguro de que desea eliminar esta materia?")
         if (!confirmar) {
             return
-        }
+        } 
         try {
-            const respuesta = await fetch(`${API_MATERIAS}/${encodeURIComponent(codigo)}`,
-                { method: "DELETE" }
+            const respuesta = await fetch(`${API_MATERIAS}/${codigo}`,
+                {
+                    method: "DELETE"
+                }
             )
+           
             if (!respuesta.ok) {
-                const mensaje = await obtenerMensajeRespuesta(
-                    respuesta,
-                    `No se pudo eliminar. Estado HTTP: ${respuesta.status}`
-                )
-                throw new Error(mensaje)
+                throw new Error(`No se pudo eliminar. Estado HTTP: ${respuesta.status}`)
             }
-            onMateriasCreada()
+            onMateriaCreada()
+            alert("Materia eliminada con éxito!")
+            
         } catch (error) {
-            console.error("Error al eliminar: ", error)
-            alert(
-                obtenerMensajeError(
-                    error,
-                    "No se pudo eliminar la materia. Verificá que el backend esté activo."
-                )
-            )
+            console.error("Error al eliminar:", error)
+            alert(error.message || "No se pudo eliminar la materia")
         }
     }
     useEffect(() => {
-        async function cargarMaterias(){
+        async function cargarMateria() {
             setCargando(true)
             setError("")
-
             try {
-            const respuesta = await fetch(API_MATERIAS)
+                const respuesta = await fetch(API_MATERIAS)
 
-            if (!respuesta.ok){
-                const mensaje = await obtenerMensajeRespuesta(
-                    respuesta,
-                    `No se pudo obtener la lista. Estado HTTP: ${respuesta.status}`
-                )
-                throw new Error(mensaje)
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo obtener la lista", respuesta.status)
+                }
+                const datos = await respuesta.json()
+                setMaterias(datos)
+
+            } catch (Err) {
+                console.error("Error de conexión", Err)
+                setError("No se pudo cargar la lista de materias") 
+            } finally {
+                setCargando(false)
             }
-
-            const datos = await respuesta.json()
-            setMaterias(datos)
-        } catch(error) {
-            console.error("Error de conexión", error)
-            setError("No se pudo cargar la lista de materias.")
-        } finally {
-            setCargando(false)
         }
-    }
-        cargarMaterias()
-    }, [actualizar])
+
+        cargarMateria()
+    }, [actualizar]
+    )
 
     if (cargando) {
-        return <p className="lista-estado">Cargando materias...</p>
+        return <p className="sga-status">Cargando materias...</p>
     }
     if (error) {
-        return <p className="lista-estado lista-error" role="alert">{error}</p>
+        return <p className="sga-status" role="alert">{error}
+        </p>
     }
+    
     return (
-    <section className="lista-card">
-    <div className="section-heading">
-        <span className="section-eyebrow">Equipo académico</span>
-        <h2>Materias</h2>
-    </div>
-    {materias.length === 0 
-    ? (<p className="lista-vacia">No hay materias registradas.</p>)
-    : ( 
-        <ul className="lista-alumnos">
-        {materias.map(materia => (
-            <li className="alumno-item" key={materia.codigo}>
-            <div className="alumno-datos">
-                <span className="alumno-legajo">Código {materia.codigo}</span>
-                <strong>{materia.nombre}</strong>
-                <span className="alumno-carrera">{materia.descripcion}</span>
-                <span className="alumno-carrera">
-                    {materia.cargaHoraria} horas · {materia.estado}
-                </span>
-            </div>
-            <div className="alumno-acciones">
-            <button
-            className="button-secondary"
-            type="button"
-            onClick={() => onEditarMaterias(materia)}>
-                Editar
-            </button>
-            <button 
-            className="button-danger"
-            type="button"
-            onClick={()=> eliminarMaterias(materia.codigo)}
-            >
-                Eliminar
-            </button>
-            </div>
-        </li>)
-    )}
-    </ul>
-    )}
-    </section>
+        <section className="sga-card sga-list">
+            <h2>Materias</h2>
+            {materia.length === 0 ? (<p>No hay materias registradas.</p>)
+                : (
+                    <ul className="sga-list__items">
+                        {materia.map(materia => (
+                            <li className="sga-list__item" key={materia.codigo}>
+                                <div className="sga-list__student">
+                                    {materia.codigo} - {materia.nombre} - {materia.descripcion} - {materia.cargaHoraria} - {materia.estado}
+                                </div>
+                                <div className="sga-list__actions">
+                                    <button type="button" onClick={() => onEditarMateria(materia)}>Editar</button>
+                                    <button type="button" onClick={() => eliminarMateria(materia.codigo)}>Eliminar</button>
+                                </div>
+                            </li>)
+                        )}
+                    </ul>
+                )}
+
+
+        </section>
+
     )
+
+
 }
